@@ -43,7 +43,7 @@ Data Engineer with production experience on Mercedes-Benz South Africa's **MO360
 - Terraform modules for ADLS Gen2 with customer-managed keys and private endpoints, a VNet-injected Databricks workspace with no public IPs, and **Unity Catalog** with least-privilege grants.
 - Managed identities and RBAC throughout, with no storage keys. CI runs mock-provider tests, tflint and Checkov (0 failed checks) without cloud credentials.
 
-### [voice-of-customer-pipeline](https://github.com/SiyaMathe/voice-of-customer-pipeline)
+### [voice-of-customer-pipeline](https://github.com/SiyaMathe/voice-of-customer-pipeline) [![CI](https://github.com/SiyaMathe/voice-of-customer-pipeline/actions/workflows/ci.yml/badge.svg)](https://github.com/SiyaMathe/voice-of-customer-pipeline/actions/workflows/ci.yml)
 `PySpark` `Delta Lake` `Medallion architecture`
 
 - Bronze → Silver → Gold pipeline over **701,528 Amazon reviews** with a data quality gate, lineage tracking, idempotent `MERGE` and Spark tuning (skew salting, shuffle partitions).
