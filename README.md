@@ -17,6 +17,7 @@ Data Engineer with production experience on Mercedes-Benz South Africa's **MO360
 
 - Co-led the MO360 migration from a coupled batch pipeline to Spark Structured Streaming with Delta Lake `MERGE`, cutting the pipeline's share of platform cloud spend from **~80% to 30–40%** with seconds-level freshness and zero data loss.
 - Founder & Lead Data Engineer at **Ikusasa Analytics**: lakehouse pipelines, data quality gates and LLM-enriched data workflows for business clients.
+- Backend depth alongside the data work: object-oriented C#/.NET 8, async REST APIs, event-driven Azure Functions and concurrency-safe SQL transactions.
 
 ---
 
@@ -58,7 +59,9 @@ Data Engineer with production experience on Mercedes-Benz South Africa's **MO360
 | [vaxtrace-cloud](https://github.com/SiyaMathe/vaxtrace-cloud) | Event-driven ingestion with an idempotent upsert procedure, poison-message handling and local Azurite runs | .NET 8 Azure Functions, Azure SQL, Bicep |
 | [idm-debt-pipeline](https://github.com/SiyaMathe/idm-debt-pipeline) | Batch Medallion pipeline with a data quality framework that halts ADF runs on errors, and a star-schema Gold layer | PySpark, ADF, Delta Lake |
 | [fraud-detection-ml](https://github.com/SiyaMathe/fraud-detection-ml) | PySpark feature engineering and a four-model comparison on 500k synthetic transactions; XGBoost best (PR-AUC 0.709) | PySpark, XGBoost, SHAP, MLflow |
-| [ieee-fraud-gru](https://github.com/SiyaMathe/ieee-fraud-gru) | Sequence model over transaction histories built with PySpark window functions | TensorFlow, PySpark, MLflow |
+| [ieee-fraud-gru](https://github.com/SiyaMathe/ieee-fraud-gru) | GRU with Bahdanau attention over transaction histories built with PySpark window functions | TensorFlow, PySpark, MLflow |
+| [apds7311-poe](https://github.com/SiyaMathe/apds7311-poe) | Secure REST API: JWT auth, bcrypt hashing, rate limiting, Helmet headers and NoSQL injection protection | Node.js, Express, MongoDB |
+| [ecommerce-sentiment-analysis](https://github.com/SiyaMathe/ecommerce-sentiment-analysis) | LSTM, Conv1D and BiLSTM sentiment models compared on product reviews | TensorFlow/Keras, GloVe, NLTK |
 
 ---
 
@@ -82,7 +85,9 @@ Data Engineer with production experience on Mercedes-Benz South Africa's **MO360
 ![PySpark](https://img.shields.io/badge/PySpark-E25A1C?style=flat&logo=apachespark&logoColor=white)
 ![SQL](https://img.shields.io/badge/SQL-336791?style=flat)
 ![dbt](https://img.shields.io/badge/dbt-FF694B?style=flat&logo=dbt&logoColor=white)
+![Spark SQL](https://img.shields.io/badge/Spark%20SQL-E25A1C?style=flat)
 ![Delta Lake](https://img.shields.io/badge/Delta%20Lake-003366?style=flat)
+![Medallion](https://img.shields.io/badge/Medallion%20architecture-1B4F8A?style=flat)
 ![Apache Kafka](https://img.shields.io/badge/Apache%20Kafka-231F20?style=flat&logo=apachekafka&logoColor=white)
 ![Debezium](https://img.shields.io/badge/Debezium-91D443?style=flat)
 
@@ -92,6 +97,7 @@ Data Engineer with production experience on Mercedes-Benz South Africa's **MO360
 ![ADLS Gen2](https://img.shields.io/badge/ADLS%20Gen2-0078D4?style=flat)
 ![Event Hubs](https://img.shields.io/badge/Event%20Hubs-0078D4?style=flat)
 ![Azure Functions](https://img.shields.io/badge/Azure%20Functions-0078D4?style=flat)
+![Queue Storage](https://img.shields.io/badge/Queue%20Storage%20%2B%20DLQ-0078D4?style=flat)
 ![Unity Catalog](https://img.shields.io/badge/Unity%20Catalog-FF3621?style=flat)
 
 **Databases and warehouses**
@@ -99,6 +105,8 @@ Data Engineer with production experience on Mercedes-Benz South Africa's **MO360
 ![SQL Server](https://img.shields.io/badge/SQL%20Server%20%2F%20Azure%20SQL-CC2927?style=flat)
 ![DuckDB](https://img.shields.io/badge/DuckDB-FFF000?style=flat&logo=duckdb&logoColor=black)
 ![MongoDB](https://img.shields.io/badge/MongoDB-47A248?style=flat&logo=mongodb&logoColor=white)
+![T-SQL](https://img.shields.io/badge/T--SQL%3A%20procs%20%C2%B7%20views%20%C2%B7%20window%20functions-CC2927?style=flat)
+![ACID](https://img.shields.io/badge/ACID%20transactions%20%2B%20locking-CC2927?style=flat)
 
 **Orchestration, IaC and CI/CD**
 ![Apache Airflow](https://img.shields.io/badge/Apache%20Airflow-017CEE?style=flat&logo=apacheairflow&logoColor=white)
@@ -108,13 +116,44 @@ Data Engineer with production experience on Mercedes-Benz South Africa's **MO360
 ![GitHub Actions](https://img.shields.io/badge/GitHub%20Actions-2088FF?style=flat&logo=githubactions&logoColor=white)
 ![pytest](https://img.shields.io/badge/pytest-0A9EDC?style=flat&logo=pytest&logoColor=white)
 
-**ML, AI and analytics**
-![XGBoost](https://img.shields.io/badge/XGBoost-AA0000?style=flat)
-![MLflow](https://img.shields.io/badge/MLflow-0194E2?style=flat&logo=mlflow&logoColor=white)
-![TensorFlow](https://img.shields.io/badge/TensorFlow-FF6F00?style=flat&logo=tensorflow&logoColor=white)
-![Anthropic Claude](https://img.shields.io/badge/Anthropic%20Claude-191919?style=flat&logo=anthropic&logoColor=white)
-![Power BI](https://img.shields.io/badge/Power%20BI-F2C811?style=flat)
+**Observability and monitoring**
+![Azure Monitor](https://img.shields.io/badge/Azure%20Monitor-0078D4?style=flat)
+![Application Insights](https://img.shields.io/badge/Application%20Insights-0078D4?style=flat)
+![Log Analytics](https://img.shields.io/badge/Log%20Analytics-0078D4?style=flat)
+![Azure Data Explorer](https://img.shields.io/badge/Azure%20Data%20Explorer-0078D4?style=flat)
 ![KQL](https://img.shields.io/badge/KQL-0078D4?style=flat)
+
+**Backend engineering and APIs**
+![OOP](https://img.shields.io/badge/Object--oriented%20programming-512BD4?style=flat)
+![C#](https://img.shields.io/badge/C%23-512BD4?style=flat)
+![.NET 8](https://img.shields.io/badge/.NET%208-512BD4?style=flat&logo=dotnet&logoColor=white)
+![ASP.NET Core](https://img.shields.io/badge/ASP.NET%20Core-512BD4?style=flat&logo=dotnet&logoColor=white)
+![Async](https://img.shields.io/badge/async%20%2F%20await-512BD4?style=flat)
+![REST APIs](https://img.shields.io/badge/REST%20APIs%20%2B%20OpenAPI-6BA539?style=flat&logo=openapiinitiative&logoColor=white)
+![Java](https://img.shields.io/badge/Java-ED8B00?style=flat)
+![xUnit](https://img.shields.io/badge/xUnit-512BD4?style=flat)
+
+**Security and governance**
+![Entra ID](https://img.shields.io/badge/Microsoft%20Entra%20ID-0078D4?style=flat)
+![Managed identities](https://img.shields.io/badge/Managed%20identities-0078D4?style=flat)
+![RBAC](https://img.shields.io/badge/RBAC%20%2B%20ADLS%20ACLs-0078D4?style=flat)
+![Key Vault](https://img.shields.io/badge/Key%20Vault%20%2B%20CMK-0078D4?style=flat)
+![JWT](https://img.shields.io/badge/JWT%20%2B%20bcrypt-000000?style=flat&logo=jsonwebtokens&logoColor=white)
+![OWASP](https://img.shields.io/badge/OWASP%20Top%2010%20mitigations-000000?style=flat&logo=owasp&logoColor=white)
+
+**Machine learning and deep learning**
+![XGBoost](https://img.shields.io/badge/XGBoost-AA0000?style=flat)
+![scikit-learn](https://img.shields.io/badge/scikit--learn-F7931E?style=flat&logo=scikitlearn&logoColor=white)
+![TensorFlow / Keras](https://img.shields.io/badge/TensorFlow%20%2F%20Keras-FF6F00?style=flat&logo=tensorflow&logoColor=white)
+![RNN](https://img.shields.io/badge/RNN%3A%20LSTM%20%C2%B7%20BiLSTM%20%C2%B7%20GRU-8A2BE2?style=flat)
+![CNN](https://img.shields.io/badge/CNN%3A%20Conv1D-8A2BE2?style=flat)
+![SHAP](https://img.shields.io/badge/SHAP-444444?style=flat)
+![MLflow](https://img.shields.io/badge/MLflow-0194E2?style=flat&logo=mlflow&logoColor=white)
+
+**AI and BI**
+![Anthropic Claude](https://img.shields.io/badge/Anthropic%20Claude-191919?style=flat&logo=anthropic&logoColor=white)
+![LLM agents](https://img.shields.io/badge/LLM%20agents%20%2B%20RAG-191919?style=flat)
+![Power BI](https://img.shields.io/badge/Power%20BI-F2C811?style=flat)
 
 ---
 
