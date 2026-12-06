@@ -1,5 +1,5 @@
 <h1 align="center">Siyabulela Monde Mathe</h1>
-<h3 align="center">Data Engineer · Azure Databricks · PySpark · dbt · Streaming & CDC</h3>
+<h3 align="center">Data Engineer · Azure Databricks · PySpark · Delta Lake · dbt · Streaming & CDC</h3>
 
 <p align="center">
   <a href="https://www.linkedin.com/in/siyabulela-mathe001/"><img src="https://img.shields.io/badge/LinkedIn-siyabulela--mathe001-0A66C2?style=flat&logo=linkedin&logoColor=white"/></a>
@@ -22,6 +22,13 @@ Data Engineer with production experience on Mercedes-Benz South Africa's **MO360
 ---
 
 ## Featured data engineering projects
+
+### [nyc-tlc-lakehouse-platform](https://github.com/SiyaMathe/nyc-tlc-lakehouse-platform) [![CI](https://github.com/SiyaMathe/nyc-tlc-lakehouse-platform/actions/workflows/ci.yml/badge.svg)](https://github.com/SiyaMathe/nyc-tlc-lakehouse-platform/actions/workflows/ci.yml)
+`Delta Lake` `dbt` `DuckDB` `Apache Airflow` `GitHub Actions`
+
+- Lakehouse on **4.6M real NYC taxi trips**: idempotent partition-replace backfills keyed on file checksums, a **Delta time-travel rollback** runbook, and row-and-revenue **reconciliation** from source to fact table.
+- Kimball star schema (SCD Type 2 zones, incremental fact), data contracts with quarantine, **PII tokenisation** and a machine-readable catalog enforced in CI.
+- Airflow 3 DAG with retries, SLA checks and webhook alerting. Benchmarked layouts: partitioning + sorting cut data scanned **73×**, compaction made queries **10× faster**.
 
 ### [retail-elt-platform](https://github.com/SiyaMathe/retail-elt-platform) [![CI](https://github.com/SiyaMathe/retail-elt-platform/actions/workflows/ci.yml/badge.svg)](https://github.com/SiyaMathe/retail-elt-platform/actions/workflows/ci.yml)
 `PostgreSQL` `DuckDB` `dbt` `Apache Airflow` `Docker` `GitHub Actions`
