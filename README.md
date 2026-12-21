@@ -17,7 +17,7 @@ Data Engineer with production experience on Mercedes-Benz South Africa's **MO360
 
 - Migrated MO360 pipelines from batch PostgreSQL upserts to Spark Structured Streaming and Delta Lake, promoted from integration to production, cutting the pipeline's share of platform cloud spend from **~80% to 30–40%**.
 - Founder &amp; Lead Data Engineer at **Ikusasa Analytics**: lakehouse pipelines, data quality gates and LLM-enriched data workflows for business clients.
-- Software engineering in the data work: `typing.Protocol` interfaces, design patterns (Strategy, Factory, Template Method, Repository, Chain of Responsibility, Observer), contract tests and `mypy --strict` in CI.
+- **Engineered like backend software, not scripts:** pipelines follow SOLID principles, with components coded against `typing.Protocol` interfaces (dependency inversion) and composed from Strategy, Factory, Template Method, Repository, Chain of Responsibility and Observer. Each interface is held to its contract by Liskov contract tests, with `mypy --strict` in CI. The same discipline carries into the backend: object-oriented C# / .NET 8, async REST APIs, event-driven Azure Functions and concurrency-safe, idempotent SQL transactions.
 
 ---
 
