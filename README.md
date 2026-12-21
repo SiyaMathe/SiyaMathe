@@ -62,9 +62,9 @@ Data Engineer with production experience on Mercedes-Benz South Africa's **MO360
 
 | Project | What it shows | Stack |
 | --- | --- | --- |
-| [urban-pulse-analytics](https://github.com/SiyaMathe/urban-pulse-analytics) | Queue-triggered ingestion of multi-city sensor telemetry into a 3NF Azure SQL model with analytical views and versioned migrations | C# Azure Functions, Azure SQL, Bicep |
-| [schemaforge-studio](https://github.com/SiyaMathe/schemaforge-studio) | 3NF/BCNF SQL Server design, stored procedures, window-function analytics and a MongoDB layer, linted with SQLFluff in CI | T-SQL, MongoDB, Docker |
-| [vaxtrace-cloud](https://github.com/SiyaMathe/vaxtrace-cloud) | Event-driven ingestion with an idempotent upsert procedure, poison-message handling and local Azurite runs | .NET 8 Azure Functions, Azure SQL, Bicep |
+| [urban-pulse-analytics](https://github.com/SiyaMathe/urban-pulse-analytics) | Queue-triggered ingestion of multi-city sensor telemetry into a 3NF Azure SQL model; async HTTP query endpoints, transactional `MERGE` snapshot procedures and versioned migrations | C# / .NET 8 Azure Functions, ASP.NET Core, Azure SQL, Bicep |
+| [schemaforge-studio](https://github.com/SiyaMathe/schemaforge-studio) | Async ASP.NET Core REST API (interface-based services, dependency injection, Swagger) over a 3NF/BCNF SQL Server model; concurrency-safe order and stock procedures with `UPDLOCK`/`ROWLOCK`, `XACT_ABORT` and `SAVE TRANSACTION` partial rollback; linted with SQLFluff in CI | C# / .NET 8, ASP.NET Core, T-SQL, MongoDB, Docker |
+| [vaxtrace-cloud](https://github.com/SiyaMathe/vaxtrace-cloud) | Event-driven ingestion: async HTTP-triggered intake to a queue, a transactional idempotent upsert procedure, poison-message handling and local Azurite runs | .NET 8 Azure Functions, Azure SQL, Bicep |
 | [idm-debt-pipeline](https://github.com/SiyaMathe/idm-debt-pipeline) | Batch Medallion pipeline with a data quality framework that halts ADF runs on errors, and a star-schema Gold layer | PySpark, ADF, Delta Lake |
 | [fraud-detection-ml](https://github.com/SiyaMathe/fraud-detection-ml) | PySpark feature engineering and a four-model comparison on 500k synthetic transactions; XGBoost best (PR-AUC 0.709) | PySpark, XGBoost, SHAP, MLflow |
 | [ieee-fraud-gru](https://github.com/SiyaMathe/ieee-fraud-gru) | GRU with Bahdanau attention over transaction histories built with PySpark window functions | TensorFlow, PySpark, MLflow |
