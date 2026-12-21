@@ -1,5 +1,5 @@
 <h1 align="center">Siyabulela Monde Mathe</h1>
-<h3 align="center">Data Engineer · Azure Databricks · PySpark · Delta Lake · dbt · Streaming & CDC</h3>
+<h3 align="center">Data Engineer · Azure Databricks · PySpark · Delta Lake · dbt · Streaming &amp; CDC</h3>
 
 <p align="center">
   <a href="https://www.linkedin.com/in/siyabulela-mathe001/"><img src="https://img.shields.io/badge/LinkedIn-siyabulela--mathe001-0A66C2?style=flat&logo=linkedin&logoColor=white"/></a>
@@ -13,15 +13,29 @@
 
 ## About
 
-Data Engineer with production experience on Mercedes-Benz South Africa's **MO360 manufacturing data platform** (30+ global plants), building PySpark Structured Streaming, Delta Lake and Azure Data Factory pipelines on Azure Databricks. I build fault-tolerant, idempotent batch and streaming ELT, dimensional warehouses in dbt, and governed Azure lakehouses. Every pipeline ships behind automated quality gates: tests, data contracts and CI.
+Data Engineer with production experience on Mercedes-Benz South Africa's **MO360 manufacturing data platform** (30+ global plants), building PySpark Structured Streaming, Delta Lake and Azure Data Factory pipelines on Azure Databricks. I build fault-tolerant, idempotent batch and streaming ELT, dimensional warehouses in dbt, and governed Azure lakehouses, written as modular, typed Python with interface-based design. Every pipeline ships behind tests, data contracts and CI.
 
-- Co-led the MO360 migration from a coupled batch pipeline to Spark Structured Streaming with Delta Lake `MERGE`, cutting the pipeline's share of platform cloud spend from **~80% to 30–40%** with seconds-level freshness and zero data loss.
-- Founder & Lead Data Engineer at **Ikusasa Analytics**: lakehouse pipelines, data quality gates and LLM-enriched data workflows for business clients.
-- Backend depth alongside the data work: object-oriented C#/.NET 8, async REST APIs, event-driven Azure Functions and concurrency-safe SQL transactions.
+- Migrated MO360 pipelines from batch PostgreSQL upserts to Spark Structured Streaming and Delta Lake, promoted from integration to production, cutting the pipeline's share of platform cloud spend from **~80% to 30–40%**.
+- Founder &amp; Lead Data Engineer at **Ikusasa Analytics**: lakehouse pipelines, data quality gates and LLM-enriched data workflows for business clients.
+- Software engineering in the data work: `typing.Protocol` interfaces, design patterns (Strategy, Factory, Template Method, Repository, Chain of Responsibility, Observer), contract tests and `mypy --strict` in CI.
 
 ---
 
 ## Featured data engineering projects
+
+### [sa-transactions-streaming](https://github.com/SiyaMathe/sa-transactions-streaming) [![CI](https://github.com/SiyaMathe/sa-transactions-streaming/actions/workflows/ci.yml/badge.svg)](https://github.com/SiyaMathe/sa-transactions-streaming/actions/workflows/ci.yml)
+`Apache Kafka (KRaft)` `Spark Structured Streaming` `Delta Lake` `Debezium` `PostgreSQL`
+
+- Kafka → Spark Structured Streaming → Delta Lake with idempotent `foreachBatch` `MERGE` (in-batch dedupe, newer-wins), dead-letter routing and **Debezium log-based CDC** that captures hard deletes.
+- Exactly-once verified by crash, restart and replay tests; CI runs real Spark/Delta tests and a Kafka + Postgres + Debezium integration suite.
+- **OOP design:** one Template Method `IdempotentMergeSink` shared by four tables, Strategy sources (Kafka, Event Hubs, files), a Chain of Responsibility validator compiled to a single `CASE WHEN` (no Python UDF) and an Observer metrics listener. **115 tests, 89% coverage, `mypy --strict`.**
+
+### [retail-elt-platform](https://github.com/SiyaMathe/retail-elt-platform) [![CI](https://github.com/SiyaMathe/retail-elt-platform/actions/workflows/ci.yml/badge.svg)](https://github.com/SiyaMathe/retail-elt-platform/actions/workflows/ci.yml)
+`PostgreSQL` `DuckDB` `dbt` `Apache Airflow` `Docker` `GitHub Actions`
+
+- Incremental CDC from PostgreSQL with YAML **data contracts**, schema-drift detection, quarantine, and atomic, idempotent watermark loads.
+- dbt **Kimball star schema** with **SCD Type 2** snapshots, point-in-time fact joins, enforced model contracts and a reconciliation test; Airflow 3 orchestration.
+- **OOP design:** the loader depends only on `Source`/`Sink` protocols (Strategy, dependency inversion), with registry-based factories, Template Method contract checks and repositories. One contract suite runs against every sink. **93 tests, `mypy --strict` in CI.**
 
 ### [nyc-tlc-lakehouse-platform](https://github.com/SiyaMathe/nyc-tlc-lakehouse-platform) [![CI](https://github.com/SiyaMathe/nyc-tlc-lakehouse-platform/actions/workflows/ci.yml/badge.svg)](https://github.com/SiyaMathe/nyc-tlc-lakehouse-platform/actions/workflows/ci.yml)
 `Delta Lake` `dbt` `DuckDB` `Apache Airflow` `GitHub Actions`
@@ -30,30 +44,17 @@ Data Engineer with production experience on Mercedes-Benz South Africa's **MO360
 - Kimball star schema (SCD Type 2 zones, incremental fact), data contracts with quarantine, **PII tokenisation** and a machine-readable catalog enforced in CI.
 - Airflow 3 DAG with retries, SLA checks and webhook alerting. Benchmarked layouts: partitioning + sorting cut data scanned **73×**, compaction made queries **10× faster**.
 
-### [retail-elt-platform](https://github.com/SiyaMathe/retail-elt-platform) [![CI](https://github.com/SiyaMathe/retail-elt-platform/actions/workflows/ci.yml/badge.svg)](https://github.com/SiyaMathe/retail-elt-platform/actions/workflows/ci.yml)
-`PostgreSQL` `DuckDB` `dbt` `Apache Airflow` `Docker` `GitHub Actions`
+### [voice-of-customer-pipeline](https://github.com/SiyaMathe/voice-of-customer-pipeline) [![CI](https://github.com/SiyaMathe/voice-of-customer-pipeline/actions/workflows/ci.yml/badge.svg)](https://github.com/SiyaMathe/voice-of-customer-pipeline/actions/workflows/ci.yml)
+`PySpark` `Delta Lake` `Medallion architecture`
 
-- Incremental CDC from PostgreSQL with YAML **data contracts**, schema-drift detection, quarantine, and atomic, idempotent watermark loads.
-- dbt **Kimball star schema** with **SCD Type 2** snapshots, point-in-time fact joins, enforced model contracts and a reconciliation test.
-- Airflow 3 orchestration; CI runs pytest on SQLite and PostgreSQL plus a full `dbt build`.
-
-### [sa-transactions-streaming](https://github.com/SiyaMathe/sa-transactions-streaming) [![CI](https://github.com/SiyaMathe/sa-transactions-streaming/actions/workflows/ci.yml/badge.svg)](https://github.com/SiyaMathe/sa-transactions-streaming/actions/workflows/ci.yml)
-`Apache Kafka (KRaft)` `Spark Structured Streaming` `Delta Lake` `Debezium` `PostgreSQL`
-
-- Kafka → Spark Structured Streaming → Delta Lake with idempotent `foreachBatch` `MERGE` (in-batch dedupe, newer-wins) and dead-letter routing.
-- **Debezium log-based CDC** from PostgreSQL, including hard deletes.
-- Exactly-once verified by crash, restart and replay tests; CI runs real Spark/Delta tests and a Kafka + Postgres + Debezium integration suite.
+- Bronze → Silver → Gold pipeline over **701,528 Amazon reviews** (694,252 after deduplication) with a data quality gate, idempotent `MERGE` and Spark tuning (skew salting, shuffle partitions).
+- `BaseLoader` / `BaseTransformer` abstract classes with automatic lineage injection; **71 tests, mypy in CI**.
 
 ### [azure-lakehouse-terraform](https://github.com/SiyaMathe/azure-lakehouse-terraform) [![CI](https://github.com/SiyaMathe/azure-lakehouse-terraform/actions/workflows/ci.yml/badge.svg)](https://github.com/SiyaMathe/azure-lakehouse-terraform/actions/workflows/ci.yml)
 `Terraform` `Azure Databricks` `ADLS Gen2` `Unity Catalog` `Key Vault` `Checkov`
 
 - Terraform modules for ADLS Gen2 with customer-managed keys and private endpoints, a VNet-injected Databricks workspace with no public IPs, and **Unity Catalog** with least-privilege grants.
 - Managed identities and RBAC throughout, with no storage keys. CI runs mock-provider tests, tflint and Checkov (0 failed checks) without cloud credentials.
-
-### [voice-of-customer-pipeline](https://github.com/SiyaMathe/voice-of-customer-pipeline) [![CI](https://github.com/SiyaMathe/voice-of-customer-pipeline/actions/workflows/ci.yml/badge.svg)](https://github.com/SiyaMathe/voice-of-customer-pipeline/actions/workflows/ci.yml)
-`PySpark` `Delta Lake` `Medallion architecture`
-
-- Bronze → Silver → Gold pipeline over **701,528 Amazon reviews** with a data quality gate, lineage tracking, idempotent `MERGE` and Spark tuning (skew salting, shuffle partitions).
 
 ---
 
@@ -74,14 +75,14 @@ Data Engineer with production experience on Mercedes-Benz South Africa's **MO360
 
 ## Experience
 
-**Founder & Lead Data Engineer — Ikusasa Analytics (Pty) Ltd** · uMhlanga, Durban · Jul 2025 – present
+**Founder &amp; Lead Data Engineer — Ikusasa Analytics (Pty) Ltd** · uMhlanga, Durban · Jul 2025 – present
 - Bronze/Silver/Gold lakehouse pipelines in PySpark and Delta Lake with idempotent `MERGE` upserts and a schema-resilient data quality gate.
 - Agentic LLM workflows (Anthropic Claude) that enrich company data from APIs into validated records; XGBoost lead scoring tracked in MLflow.
 
-**Cloud Data Engineer & Business Analyst — Mercedes-Benz South Africa** · East London · Feb 2024 – May 2025
-- Co-led the MO360 streaming migration on Azure Databricks across 30+ plants (Event Hubs, Spark Structured Streaming, Delta Lake).
-- Built ADF-orchestrated ELT into ADLS Gen2 with dead-letter isolation; automated RBAC and ACL governance with Entra ID and managed identities.
-- Monitored ingestion lag and pipeline health with KQL across Log Analytics, Application Insights and Azure Data Explorer.
+**Cloud Data Engineer &amp; Business Analyst — Mercedes-Benz South Africa** · East London · Feb 2024 – May 2025
+- Migrated MO360 pipelines (30+ plants) from batch PostgreSQL upserts to Spark Structured Streaming and Delta Lake on Azure Databricks, ingesting from Event Hubs; promoted from integration to production.
+- Streaming data products: typed tables from JSON payloads, latest-record-wins state with `max_by`, watermarked stream-to-stream joins for deletes, plant-partitioned and liquid-clustered Delta tables, Databricks Workflows and ADF orchestration.
+- Automated RBAC and ACL governance with Entra ID; monitored ingestion lag and lineage with KQL across Log Analytics and Azure Data Explorer.
 
 ---
 
@@ -97,6 +98,13 @@ Data Engineer with production experience on Mercedes-Benz South Africa's **MO360
 ![Medallion](https://img.shields.io/badge/Medallion%20architecture-1B4F8A?style=flat)
 ![Apache Kafka](https://img.shields.io/badge/Apache%20Kafka-231F20?style=flat&logo=apachekafka&logoColor=white)
 ![Debezium](https://img.shields.io/badge/Debezium-91D443?style=flat)
+
+**Software engineering**
+![OOP](https://img.shields.io/badge/OOP%20%2B%20SOLID-512BD4?style=flat)
+![Design patterns](https://img.shields.io/badge/Design%20patterns-Strategy%20%C2%B7%20Factory%20%C2%B7%20Template%20Method%20%C2%B7%20Repository-512BD4?style=flat)
+![typing.Protocol](https://img.shields.io/badge/typing.Protocol-3776AB?style=flat&logo=python&logoColor=white)
+![mypy](https://img.shields.io/badge/mypy-strict-2A6DB2?style=flat)
+![pytest](https://img.shields.io/badge/pytest-contract%20tests-0A9EDC?style=flat&logo=pytest&logoColor=white)
 
 **Azure**
 ![Azure Databricks](https://img.shields.io/badge/Azure%20Databricks-FF3621?style=flat&logo=databricks&logoColor=white)
@@ -121,7 +129,6 @@ Data Engineer with production experience on Mercedes-Benz South Africa's **MO360
 ![Bicep](https://img.shields.io/badge/Bicep-0078D4?style=flat)
 ![Docker](https://img.shields.io/badge/Docker-2496ED?style=flat&logo=docker&logoColor=white)
 ![GitHub Actions](https://img.shields.io/badge/GitHub%20Actions-2088FF?style=flat&logo=githubactions&logoColor=white)
-![pytest](https://img.shields.io/badge/pytest-0A9EDC?style=flat&logo=pytest&logoColor=white)
 
 **Observability and monitoring**
 ![Azure Monitor](https://img.shields.io/badge/Azure%20Monitor-0078D4?style=flat)
@@ -131,7 +138,6 @@ Data Engineer with production experience on Mercedes-Benz South Africa's **MO360
 ![KQL](https://img.shields.io/badge/KQL-0078D4?style=flat)
 
 **Backend engineering and APIs**
-![OOP](https://img.shields.io/badge/Object--oriented%20programming-512BD4?style=flat)
 ![C#](https://img.shields.io/badge/C%23-512BD4?style=flat)
 ![.NET 8](https://img.shields.io/badge/.NET%208-512BD4?style=flat&logo=dotnet&logoColor=white)
 ![ASP.NET Core](https://img.shields.io/badge/ASP.NET%20Core-512BD4?style=flat&logo=dotnet&logoColor=white)
@@ -166,8 +172,8 @@ Data Engineer with production experience on Mercedes-Benz South Africa's **MO360
 
 ## Education
 
-- **IIE Postgraduate Diploma in Data Analytics (NQF 8)**, IIE Varsity College, Newlands · 2023–2024
-- **IIE Bachelor of Computer and Information Sciences in Application Development (NQF 7)**, IIE Varsity College, Newlands · 2020–2022
+- **IIE Postgraduate Diploma in Data Analytics (NQF 8)**, IIE Varsity College, Newlands · 2023
+- **IIE Bachelor of Computer and Information Sciences in Application Development (NQF 7), Distinction**, IIE Varsity College, Newlands · 2020–2022
 
 Languages: English, isiZulu, isiXhosa
 
